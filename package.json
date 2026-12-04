@@ -1,0 +1,55 @@
+{
+  "name": "@mx-forwarder/cli",
+  "version": "0.1.0",
+  "description": "Local SMTP relay for MX Forwarder test inboxes: point your app's SMTP settings at it and every message lands in a test inbox.",
+  "license": "MIT",
+  "author": "MX Forwarder",
+  "homepage": "https://mx-forwarder.com/docs/testing#smtp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mx-forwarder/cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mx-forwarder/cli/issues"
+  },
+  "type": "module",
+  "bin": {
+    "mxf": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "email",
+    "smtp",
+    "testing",
+    "e2e",
+    "relay"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "prepack": "tsup",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p test",
+    "test": "vitest run",
+    "pack:smoke": "node scripts/pack-smoke.mjs",
+    "prepublishOnly": "node -e \"if (process.env.MXF_PUBLISH !== '1') { console.error('Refusing to publish: set MXF_PUBLISH=1'); process.exit(1) }\""
+  },
+  "dependencies": {
+    "smtp-server": "^3.21.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "nodemailer": "^10.3.1",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
